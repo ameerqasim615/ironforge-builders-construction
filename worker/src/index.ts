@@ -47,7 +47,7 @@ async function verifyToken(token: string, secret: string): Promise<AuthUser|null
     return {id:pl.sub,name:pl.name,email:pl.email,role:pl.role};
   }catch{return null;}
 }
-const secret=(c:any)=>c.env.JWT_SECRET||'dev-only-change-me-in-production';
+const secret = (c: any): string => { if (!c.env.JWT_SECRET) throw new Error('JWT_SECRET is not configured'); return c.env.JWT_SECRET; };
 async function optionalAuth(c:any,next:any){
   const h=c.req.header('Authorization')||'';
   if(h.startsWith('Bearer ')){

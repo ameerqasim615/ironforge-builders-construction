@@ -1,1 +1,1 @@
-JWT_SECRET=dev-only-change-me-in-production
+JWT_SECRET=replace-with-a-long-random-local-dev-secret
