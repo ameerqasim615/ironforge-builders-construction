@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@theme {
+  --color-coal:#17181c; --color-coal2:#22242b; --color-steel:#3a3d47;
+  --color-safety:#f97316; --color-safetydark:#ea580c; --color-amber2:#fbbf24;
+  --color-concrete:#f4f2ed; --color-sand:#e9e4d8;
+  --font-display:"Oswald",Impact,sans-serif; --font-sans:"Inter",ui-sans-system,system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{@apply bg-concrete text-coal font-sans antialiased overflow-x-hidden;}
+::selection{background:#f97316;color:#fff}
+.font-display{font-family:var(--font-display)}
+.hazard{background:repeating-linear-gradient(-45deg,#f97316 0 14px,#17181c 14px 28px)}
+.blueprint{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+@layer components{
+.btn-primary{@apply inline-flex items-center justify-center gap-2 bg-safety px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-safetydark focus:outline-none focus-visible:ring-2 focus-visible:ring-coal disabled:opacity-50 disabled:cursor-not-allowed;}
+.btn-dark{@apply inline-flex items-center justify-center gap-2 bg-coal px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-coal2 focus:outline-none focus-visible:ring-2 focus-visible:ring-safety disabled:opacity-50;}
+.btn-ghost{@apply inline-flex items-center justify-center gap-2 border-2 border-coal/20 bg-white px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-coal transition hover:border-coal disabled:opacity-50;}
+.btn-ghost-light{@apply inline-flex items-center justify-center gap-2 border-2 border-white/40 px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:border-white hover:bg-white/10 disabled:opacity-50;}
+.input{@apply w-full border border-coal/20 bg-white px-4 py-3 text-sm text-coal placeholder:text-coal/40 outline-none transition focus:border-safety focus:ring-2 focus:ring-safety/30;}
+.label{@apply mb-1.5 block text-xs font-bold uppercase tracking-wider text-coal/60;}
+.card{@apply border border-coal/10 bg-white shadow-[0_14px_40px_-20px_rgba(23,24,28,0.45)];}
+.badge{@apply inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide;}
+.th{@apply px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-coal/50;}
+.td{@apply px-4 py-3 text-sm align-middle;}
+.eyebrow{@apply text-xs font-extrabold uppercase tracking-[0.28em] text-safety;}
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes toast-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.toast-in{animation:toast-in .3s ease both}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.skeleton{background:linear-gradient(100deg,#e3ddd0 40%,#f2ecdf 50%,#e3ddd0 60%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

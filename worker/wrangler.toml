@@ -1,0 +1,12 @@
+name = "ironforge-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ironforge-db"
+database_id = "537e1ff1-f997-4b7e-9083-2ff9eddd82c0"
+migrations_dir = "../migrations"
+# JWT_SECRET is a Worker secret in production (wrangler secret put JWT_SECRET).
+# Local dev: copy .dev.vars.example to .dev.vars.
